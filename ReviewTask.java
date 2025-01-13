@@ -1,18 +1,22 @@
-import java.util.ArrayList;
-import java.util.Stack;
 import java.util.*;
 
 public class ReviewTask{
 	ArrayList<Integer> taskOne = new ArrayList<Integer>();
 	int[][] twoDArray;
 	Stack<Integer> stack = new Stack<Integer>();
-	HashSet<Integer> set=new HashSet<Integer>();
+	HashSet<Integer> set = new HashSet<Integer>();
+	PriorityQueue<Integer> priorityQueue = new PriorityQueue<>();
+	TreeMap<Integer, TreeSet<Integer>> map = new TreeMap<>();
 
 	public ReviewTask(){
 		fillArrayList();
 		fillTwoD();
 		fillStack();
 		printHashSet();
+		setPriorityQueue();
+		printPriorityQueue();
+		setTreeMap();
+		printTreeMap();
 	}
 
 	public void fillArrayList(){
@@ -80,6 +84,34 @@ public class ReviewTask{
 		System.out.println("Print HashSet: \n" + set);
 	}
 
+	public void setPriorityQueue(){
+		for (int num : set) {
+			priorityQueue.add(num);
+		}
+	}
+	public void printPriorityQueue(){
+		System.out.println("\n\n\nPrint PriorityQueue: " +  priorityQueue);
+	}
+
+	public void setTreeMap(){
+		Integer currentEven = null;
+		while (!priorityQueue.isEmpty()) {
+			int num = priorityQueue.poll();
+			if (num % 2 == 0) {
+				currentEven = num;
+				map.putIfAbsent(currentEven, new TreeSet<>());
+			} else if (currentEven != null) {
+				map.get(currentEven).add(num);
+			}
+		}
+	}
+
+	public void printTreeMap(){
+		System.out.println("\n\n\nTreeMap Display:");
+		for (Map.Entry<Integer, TreeSet<Integer>> entry : map.entrySet()) {
+			System.out.println(entry.getKey() + ": " + entry.getValue());
+		}
+	}
 
 	public static void main(String[]args){
 		ReviewTask rT = new ReviewTask();
